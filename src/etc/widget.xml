@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="infrangible_catalog_bestseller" class="Infrangible\CatalogBestseller\Block\Widget\Bestsellers">
+        <label translate="true">Bestsellers</label>
+        <description translate="true">Shows the best-selling products of a category or the whole shop.</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" visible="true">
+                <label translate="true">Title</label>
+            </parameter>
+            <parameter name="category" xsi:type="block" visible="true">
+                <label translate="true">Category</label>
+                <description translate="true">Without selection, the current category is used, and the whole shop on other pages.</description>
+                <block class="Magento\Catalog\Block\Adminhtml\Category\Widget\Chooser">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string" translate="true">Select Category...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="product_count" xsi:type="text" visible="true">
+                <label translate="true">Number of Products</label>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

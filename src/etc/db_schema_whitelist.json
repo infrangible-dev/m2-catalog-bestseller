@@ -1,0 +1,16 @@
+{
+    "infrangible_catalog_bestseller": {
+        "column": {
+            "store_id": true,
+            "product_id": true,
+            "quantity": true
+        },
+        "index": {
+            "INFRANGIBLE_CATALOG_BESTSELLER_STORE_ID_QUANTITY": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_CATALOG_BESTSELLER_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}
