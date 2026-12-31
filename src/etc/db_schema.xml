@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_catalog_bestseller" resource="default" engine="innodb" comment="Bestsellers">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="decimal" name="quantity" precision="20" scale="4" unsigned="false" nullable="false" default="0" comment="Sold Quantity"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="product_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_CATALOG_BESTSELLER_STORE_ID_STORE_STORE_ID" table="infrangible_catalog_bestseller" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="INFRANGIBLE_CATALOG_BESTSELLER_STORE_ID_QUANTITY" indexType="btree">
+            <column name="store_id"/>
+            <column name="quantity"/>
+        </index>
+    </table>
+</schema>
